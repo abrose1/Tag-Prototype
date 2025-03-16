@@ -148,17 +148,53 @@ io.on("connection", (socket) => {
     io.emit("players", Array.from(players.values()));
     io.emit("gameState", gameState);
   });
+
+  socket.on("resetGame", () => {
+    resetGame();
+  });
 });
+
+const LOSE_THRESHOLD = 30; // 30 seconds
 
 const gameLoop = setInterval(() => {
   // Increment score ONLY for the current "it" player
   Object.keys(gameState.scores).forEach((playerId) => {
     if (playerId == gameState.it) {
       gameState.scores[playerId] += 1 / 60;
+      if (gameState.scores[playerId] >= LOSE_THRESHOLD) {
+        gameState.gameOver = true;
+        gameState.loser = players.get(playerId).username;
+        io.emit("gameOver", { loser: gameState.loser });
+      }
     }
   });
   io.emit("gameState", gameState);
 }, 1000 / 60);
+
+// Add reset game functionality
+function resetGame() {
+  gameState.gameOver = false;
+  gameState.loser = null;
+  gameState.scores = {};
+  gameState.it = null;
+  
+  // Reset all player positions and scores
+  players.forEach(player => {
+    const newPos = getRandomPosition();
+    player.x = newPos.x;
+    player.y = newPos.y;
+    gameState.scores[player.id] = 0;
+  });
+  
+  if (players.size > 0) {
+    gameState.it = Array.from(players.keys())[Math.floor(Math.random() * players.size)];
+  }
+  
+  io.emit("gameState", gameState);
+  io.emit("players", Array.from(players.values()));
+}
+
+io.on("connection", (socket) => {
 
 http.listen(3000, "0.0.0.0", () => {
   console.log("Server running on port 3000");

@@ -71,12 +71,49 @@ function keepPlayerInBounds(player) {
   return player;
 }
 
+// Add game over screen
+const gameOverScreen = document.createElement('div');
+gameOverScreen.style.cssText = `
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  display: none;
+  z-index: 100;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+`;
+document.body.appendChild(gameOverScreen);
+
+socket.on('gameOver', (data) => {
+  gameOverScreen.innerHTML = `
+    <h2>Game Over!</h2>
+    <p>${data.loser} got caught for too long!</p>
+    <button onclick="resetGame()" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">
+      Play Again
+    </button>
+  `;
+  gameOverScreen.style.display = 'block';
+});
+
+function resetGame() {
+  gameOverScreen.style.display = 'none';
+  socket.emit('resetGame');
+}
+
 function gameLoop() {
   if (!localPlayer) return;
 
   const now = Date.now();
   const delta = (now - lastUpdate) / 1000; // Convert to seconds
   lastUpdate = now;
+
+  if (gameState.gameOver) {
+    return;
+  }
 
   if (playerMovement.x || playerMovement.y) {
     const moveX = playerMovement.x * MOVEMENT_SPEED * delta;
