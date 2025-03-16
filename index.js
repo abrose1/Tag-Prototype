@@ -23,7 +23,7 @@ function getRandomColor() {
 }
 
 const collisionStates = new Map(); // Track who is colliding with whom
-const tagCooldowns = new Map(); // Track recent tags to prevent back-and-forth
+const lastTaggedBy = new Map(); // Track who last tagged each player
 
 function checkCollision(p1, p2) {
   const dx = p1.x - p2.x;
@@ -117,14 +117,19 @@ io.on("connection", (socket) => {
       if (movingPlayer.id === gameState.it) {
         // If the moving player is "it", check collision with all other players
         Array.from(players.values()).forEach((otherPlayer) => {
-          if (otherPlayer.id !== gameState.it && checkCollision(movingPlayer, otherPlayer)) {
+          if (otherPlayer.id !== gameState.it && 
+              checkCollision(movingPlayer, otherPlayer) && 
+              lastTaggedBy.get(movingPlayer.id) !== otherPlayer.id) {
             gameState.it = otherPlayer.id;
+            lastTaggedBy.set(otherPlayer.id, movingPlayer.id);
             io.emit("gameState", gameState);
           }
         });
-      } else if (checkCollision(movingPlayer, itPlayer)) {
+      } else if (checkCollision(movingPlayer, itPlayer) && 
+                 lastTaggedBy.get(itPlayer.id) !== movingPlayer.id) {
         // If a non-"it" player collides with "it"
         gameState.it = movingPlayer.id;
+        lastTaggedBy.set(movingPlayer.id, itPlayer.id);
         io.emit("gameState", gameState);
       }
     }
