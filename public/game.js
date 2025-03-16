@@ -157,7 +157,8 @@ function gameLoop() {
     socket.emit('move', { x: localPlayer.x, y: localPlayer.y });
   }
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   players.forEach(drawPlayer);
   updateScoreboard();
   requestAnimationFrame(gameLoop);
