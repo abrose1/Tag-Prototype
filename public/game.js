@@ -102,11 +102,9 @@ socket.on('gameOver', (data) => {
 function resetGame() {
   gameOverScreen.style.display = 'none';
   socket.emit('resetGame');
-  // Make sure game loop continues after reset
-  if (!gameLoopStarted) {
-    gameLoopStarted = true;
-    gameLoop();
-  }
+  gameLoopStarted = true;
+  gameLoop();
+  lastUpdate = Date.now();
 }
 
 function gameLoop() {
@@ -117,6 +115,7 @@ function gameLoop() {
   lastUpdate = now;
 
   if (gameState.gameOver) {
+    gameOverScreen.style.display = 'block';
     return;
   }
 
