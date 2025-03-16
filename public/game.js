@@ -101,8 +101,11 @@ socket.on('gameOver', (data) => {
 
 function resetGame() {
   console.log('Client: Reset game clicked');
+  console.log('Client: Hiding game over screen');
   gameOverScreen.style.display = 'none';
+  console.log('Client: Emitting reset game event to server');
   socket.emit('resetGame');
+  console.log('Client: Resetting game loop state');
   gameLoopStarted = true;
   gameLoop();
   lastUpdate = Date.now();
@@ -110,8 +113,11 @@ function resetGame() {
 
 socket.on('resetGameResponse', (data) => {
   console.log('Client: Received reset game response', data);
+  console.log('Client: Updating game state:', data.gameState);
+  console.log('Client: Updating players:', data.players);
   gameState = data.gameState;
   players = data.players;
+  console.log('Client: Game state after reset:', { gameState, players });
 });
 
 function gameLoop() {

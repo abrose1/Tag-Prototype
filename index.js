@@ -179,15 +179,22 @@ const gameLoop = setInterval(() => {
 
 // Add reset game functionality
 function resetGame() {
+  console.log('Server: Starting game reset');
+  
   // Reset game state but keep existing players
+  console.log('Server: Resetting game state flags');
   gameState.gameOver = false;
   gameState.loser = null;
   gameState.scores = {};
   gameState.it = null;
   
+  console.log('Server: Current players before reset:', Array.from(players.values()));
+  
   // Regenerate positions for all existing players and reset their scores
+  console.log('Server: Regenerating player positions and resetting scores');
   players.forEach(player => {
     const newPos = getRandomPosition();
+    console.log(`Server: New position for ${player.username}:`, newPos);
     player.x = newPos.x;
     player.y = newPos.y;
     gameState.scores[player.id] = 0;
@@ -196,15 +203,21 @@ function resetGame() {
   });
   
   // Clear collision and tag history
+  console.log('Server: Clearing collision and tag history');
   collisionStates.clear();
   lastTaggedBy.clear();
   
   // Pick a random player to be "it"
   if (players.size > 0) {
     gameState.it = Array.from(players.keys())[Math.floor(Math.random() * players.size)];
+    console.log(`Server: Selected new 'it' player: ${players.get(gameState.it).username}`);
   }
   
+  console.log('Server: Final game state:', gameState);
+  console.log('Server: Final players state:', Array.from(players.values()));
+  
   // Send updates to all clients
+  console.log('Server: Emitting updated game state and players to clients');
   io.emit("gameState", gameState);
   io.emit("players", Array.from(players.values()));
 }
