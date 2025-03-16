@@ -14,8 +14,14 @@ function joinGame() {
   if (username) {
     document.getElementById('login').style.display = 'none';
     socket.emit('join', username);
+    console.log('Joining game as:', username);
   }
 }
+
+// Initialize game state when socket connects
+socket.on('connect', () => {
+  console.log('Connected to server with ID:', socket.id);
+});
 
 function drawPlayer(player) {
   ctx.beginPath();
@@ -73,26 +79,26 @@ function gameLoop() {
 }
 
 document.addEventListener('keydown', (e) => {
-  switch(e.key.toLowerCase()) {
-    case 'w': case 'arrowup': playerMovement.y = -1; break;
-    case 's': case 'arrowdown': playerMovement.y = 1; break;
-    case 'a': case 'arrowleft': playerMovement.x = -1; break;
-    case 'd': case 'arrowright': playerMovement.x = 1; break;
-  }
+  if (!e || !e.key) return;
+  const key = e.key.toLowerCase();
+  if (key === 'w' || key === 'arrowup') playerMovement.y = -1;
+  else if (key === 's' || key === 'arrowdown') playerMovement.y = 1;
+  else if (key === 'a' || key === 'arrowleft') playerMovement.x = -1;
+  else if (key === 'd' || key === 'arrowright') playerMovement.x = 1;
 });
 
 document.addEventListener('keyup', (e) => {
-  switch(e.key.toLowerCase()) {
-    case 'w': case 'arrowup': case 's': case 'arrowdown':
-      playerMovement.y = 0; break;
-    case 'a': case 'arrowleft': case 'd': case 'arrowright':
-      playerMovement.x = 0; break;
-  }
+  if (!e || !e.key) return;
+  const key = e.key.toLowerCase();
+  if ((key === 'w' || key === 'arrowup' || key === 's' || key === 'arrowdown')) playerMovement.y = 0;
+  if ((key === 'a' || key === 'arrowleft' || key === 'd' || key === 'arrowright')) playerMovement.x = 0;
 });
 
 socket.on('players', (serverPlayers) => {
+  console.log('Received players update:', serverPlayers);
   players = serverPlayers;
   localPlayer = players.find(p => p.id === socket.id);
+  console.log('Local player:', localPlayer);
 });
 
 socket.on('gameState', (state) => {
