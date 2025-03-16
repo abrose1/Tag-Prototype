@@ -27,6 +27,16 @@ socket.on('connect', () => {
   console.log('Connected to server with ID:', socket.id);
 });
 
+function announceGameStatus(message) {
+  const announcement = document.createElement('div');
+  announcement.setAttribute('role', 'alert');
+  announcement.setAttribute('aria-live', 'assertive');
+  announcement.className = 'visually-hidden';
+  announcement.textContent = message;
+  document.body.appendChild(announcement);
+  setTimeout(() => announcement.remove(), 1000);
+}
+
 function drawPlayer(player) {
   const prevPos = previousPositions.get(player.id) || { x: player.x, y: player.y };
   const interpolatedX = prevPos.x + (player.x - prevPos.x) * INTERPOLATION_FACTOR;

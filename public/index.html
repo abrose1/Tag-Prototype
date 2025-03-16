@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <title>Multiplayer Tag Game</title>
+  <meta name="description" content="A multiplayer browser tag game where players chase each other">
   <style>
     body { 
       margin: 0; 
@@ -93,14 +94,18 @@
   </style>
 </head>
 <body>
-  <div id="login">
-    <input type="text" id="username" placeholder="Enter username">
-    <button onclick="joinGame()">Join Game</button>
-  </div>
-  <canvas id="game" width="800" height="600"></canvas>
-  <div id="scoreboard"></div>
-  <div id="playerList"></div>
-  <div class="instructions">
+  <main>
+    <h1 class="visually-hidden">Multiplayer Tag Game</h1>
+    <div id="login" role="dialog" aria-labelledby="login-title">
+      <h2 id="login-title" class="visually-hidden">Join Game</h2>
+      <label for="username" class="visually-hidden">Username</label>
+      <input type="text" id="username" placeholder="Enter username" aria-required="true">
+      <button onclick="joinGame()" aria-label="Join game with entered username">Join Game</button>
+    </div>
+    <canvas id="game" width="800" height="600" role="application" aria-label="Game area"></canvas>
+    <div id="scoreboard" aria-live="polite"></div>
+    <div id="playerList" role="region" aria-label="Scoreboard"></div>
+    <div class="instructions" role="region" aria-label="Game instructions">
     <p>Use WASD or Arrow keys to move</p>
     <p>If you're "it" (red), catch other players!</p>
     <p>Being "it" for 15 seconds means you lose</p>
