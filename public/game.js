@@ -88,17 +88,16 @@ gameOverScreen.style.cssText = `
 `;
 document.body.appendChild(gameOverScreen);
 
-// Create the Play Again button once and store it
-const playAgainButton = document.createElement('button');
-playAgainButton.id = 'playAgainButton';
-playAgainButton.style.cssText = 'padding: 10px 20px; margin-top: 10px; cursor: pointer;';
-playAgainButton.textContent = 'Play Again';
-playAgainButton.addEventListener('click', () => {
+socket.on('gameOver', (data) => {
+  const playAgainButton = document.createElement('button');
+  playAgainButton.id = 'playAgainButton';
+  playAgainButton.style.cssText = 'padding: 10px 20px; margin-top: 10px; cursor: pointer;';
+  playAgainButton.textContent = 'Play Again';
+  playAgainButton.onclick = () => {
     console.log('Play Again button clicked - direct handler');
     resetGame();
-});
+  };
 
-socket.on('gameOver', (data) => {
   gameOverScreen.innerHTML = `
     <h2>Game Over!</h2>
     <p>${data.loser} loses! They were "it" for 10 seconds!</p>
