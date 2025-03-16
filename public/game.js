@@ -110,13 +110,14 @@ socket.on('gameOver', (data) => {
 
 function resetGame() {
   console.log('Client: Reset game clicked');
-  gameState.gameOver = false;  // Reset game over state immediately
   gameOverScreen.style.display = 'none';
   console.log('Client: Emitting reset game event to server');
   socket.emit('resetGame');
   console.log('Client: Resetting game loop state');
-  gameLoopStarted = true;
+  playerMovement = { x: 0, y: 0 }; // Reset movement
+  previousPositions.clear(); // Reset position history
   lastUpdate = Date.now();
+  requestAnimationFrame(gameLoop); // Restart game loop
 }
 
 socket.on('resetGameResponse', (data) => {
@@ -130,17 +131,17 @@ socket.on('resetGameResponse', (data) => {
 });
 
 function gameLoop() {
-  if (!localPlayer) return;
+  if (!localPlayer || gameState.gameOver) {
+    if (gameState.gameOver && gameOverScreen.style.display === 'none') {
+      gameOverScreen.style.display = 'block';
+      updateScoreboard(); // One final scoreboard update
+    }
+    return;
+  }
 
   const now = Date.now();
   const delta = (now - lastUpdate) / 1000; // Convert to seconds
   lastUpdate = now;
-
-  // Only show game over screen if game is over and screen is hidden
-  if (gameState.gameOver && gameOverScreen.style.display === 'none') {
-    gameOverScreen.style.display = 'block';
-    return;
-  }
 
   if (playerMovement.x || playerMovement.y) {
     const moveX = playerMovement.x * MOVEMENT_SPEED * delta;
