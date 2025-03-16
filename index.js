@@ -31,14 +31,17 @@ function checkCollision(p1, p2) {
   const distance = Math.sqrt(dx * dx + dy * dy);
   const collisionKey = [p1.id, p2.id].sort().join('-');
   const wasColliding = collisionStates.get(collisionKey);
-  const isColliding = distance < 40.001; // Add tiny buffer to prevent edge case
+  const COLLISION_DISTANCE = 40;
+  const BUFFER = 0.5; // Larger buffer to prevent edge cases
+  const isColliding = distance < COLLISION_DISTANCE + BUFFER;
+  const isFullyExited = distance > COLLISION_DISTANCE + BUFFER;
 
   if (isColliding && !wasColliding) {
     // Register first contact collision
     collisionStates.set(collisionKey, true);
     return true;
-  } else if (!isColliding && wasColliding) {
-    // Clear collision state when players separate
+  } else if (isFullyExited && wasColliding) {
+    // Only clear collision state when players are fully separated
     collisionStates.set(collisionKey, false);
   }
   return false;
