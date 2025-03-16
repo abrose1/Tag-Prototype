@@ -13,12 +13,16 @@
       overflow: hidden;
       font-family: 'Segoe UI', Arial, sans-serif;
       background: #25C9D0;
+      padding: 20px;
+      box-sizing: border-box;
     }
     #game { 
       border: none;
       margin-top: 20px;
       border-radius: 12px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      max-width: 100%;
+      height: auto;
     }
     #login { 
       position: fixed;
@@ -62,7 +66,11 @@
       padding: 15px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      min-width: 180px;
+      min-width: 150px;
+      max-width: 30vw;
+      font-size: clamp(12px, 2vw, 16px);
+      overflow-y: auto;
+      max-height: 80vh;
     }
     .player-entry {
       margin: 8px 0;
@@ -72,6 +80,7 @@
       transition: transform 0.2s;
       background: #25C9D0;
       color: white;
+      word-break: break-word;
     }
     .player-entry:hover {
       transform: translateX(4px);
@@ -85,7 +94,10 @@
       padding: 15px 25px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      max-width: 300px;
+      max-width: min(300px, 30vw);
+      font-size: clamp(12px, 2vw, 16px);
+      overflow-y: auto;
+      max-height: 80vh;
     }
     .instructions p {
       margin: 8px 0;
