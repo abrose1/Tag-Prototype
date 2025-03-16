@@ -112,6 +112,10 @@ io.on('connection', (socket) => {
 });
 
 const gameLoop = setInterval(() => {
+  // Debug logging
+  console.log("Current 'it' player:", gameState.it);
+  console.log("All scores:", gameState.scores);
+  
   // Only increment score for the current "it" player
   if (gameState.it && players.has(gameState.it)) {
     gameState.scores[gameState.it] += 1/60;

@@ -53,6 +53,8 @@ function drawPlayer(player) {
 
 function updateScoreboard() {
   const playerList = document.getElementById('playerList');
+  console.log("Current gameState:", gameState);
+  console.log("Current players:", players);
   const playerListHTML = players.map(player => {
     const score = Math.floor(gameState.scores[player.id] || 0);
     const isIt = player.id === gameState.it;
