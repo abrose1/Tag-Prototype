@@ -34,17 +34,9 @@ function checkCollision(p1, p2) {
   const isColliding = distance < 40.001; // Add tiny buffer to prevent edge case
 
   if (isColliding && !wasColliding) {
-    // Only register collision on first contact, and only if "it" player is moving towards the other player
-    const itPlayer = players.get(gameState.it);
-    const otherPlayer = players.get(p1.id === gameState.it ? p2.id : p1.id);
-    if (itPlayer && otherPlayer) {
-      const movingTowards = dx * (itPlayer.x - otherPlayer.x) < 0 || dy * (itPlayer.y - otherPlayer.y) < 0;
-      if (movingTowards) {
-        collisionStates.set(collisionKey, true);
-        return true;
-      }
-    }
-    return false;
+    // Register first contact collision
+    collisionStates.set(collisionKey, true);
+    return true;
   } else if (!isColliding && wasColliding) {
     // Clear collision state when players separate
     collisionStates.set(collisionKey, false);
