@@ -30,8 +30,19 @@ function checkCollision(p1, p2) {
 }
 
 io.on('connection', (socket) => {
+  const PLAYER_COLORS = [
+    '#2E86AB', // Blue
+    '#37886D', // Green
+    '#AA4465', // Pink
+    '#7E5EA8', // Purple
+    '#C3933F'  // Gold
+  ];
+  
+  let colorIndex = 0;
+  
   socket.on('join', (username) => {
-    const originalColor = getRandomColor();
+    const originalColor = PLAYER_COLORS[colorIndex % PLAYER_COLORS.length];
+    colorIndex++;
     const player = {
       id: socket.id,
       username,
@@ -59,10 +70,12 @@ io.on('connection', (socket) => {
     player.x = data.x;
     player.y = data.y;
 
-    if (gameState.it === socket.id) {
-      for (const [id, otherPlayer] of players) {
-        if (id !== socket.id && checkCollision(player, otherPlayer)) {
-          gameState.it = id;
+    // Check collision for both "it" and non-"it" players
+    for (const [id, otherPlayer] of players) {
+      if (id !== socket.id && checkCollision(player, otherPlayer)) {
+        if (gameState.it === socket.id || gameState.it === id) {
+          // Transfer "it" status to the non-"it" player
+          gameState.it = (gameState.it === id) ? socket.id : id;
           io.emit('gameState', gameState);
           break;
         }

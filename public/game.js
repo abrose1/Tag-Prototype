@@ -48,21 +48,16 @@ function drawPlayer(player) {
 }
 
 function updateScoreboard() {
-  const scores = Object.entries(gameState.scores)
-    .map(([id, score]) => {
-      const player = players.find(p => p.id === id);
-      return player ? `${player.username}: ${Math.floor(score)}s` : '';
-    })
-    .filter(Boolean)
-    .join('<br>');
-  scoreboard.innerHTML = scores;
-
-  // Update player list
   const playerList = document.getElementById('playerList');
-  const playerListHTML = players.map(player => 
-    `<div style="color: ${player.color}">${player.username}${player.id === gameState.it ? ' (IT)' : ''}</div>`
-  ).join('');
-  playerList.innerHTML = `<strong>Players:</strong><br>${playerListHTML}`;
+  const playerListHTML = players.map(player => {
+    const score = Math.floor(gameState.scores[player.id] || 0);
+    const isIt = player.id === gameState.it;
+    return `<div class="player-entry" style="color: ${isIt ? '#ffffff' : player.originalColor}; background: ${isIt ? '#ff4444' : 'transparent'}; padding: 5px;">
+      ${player.username}${isIt ? ' (IT)' : ''} - ${score}s
+    </div>`;
+  }).join('');
+  playerList.innerHTML = `<strong>Players</strong><br>${playerListHTML}`;
+  scoreboard.style.display = 'none';
 }
 
 function keepPlayerInBounds(player) {
