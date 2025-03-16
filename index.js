@@ -14,8 +14,8 @@ const gameState = {
 
 function getRandomPosition() {
   return {
-    x: Math.random() * 800,
-    y: Math.random() * 600
+    x: Math.random() * (760) + 20, // Keep 20px from edges
+    y: Math.random() * (560) + 20  // Keep 20px from edges
   };
 }
 

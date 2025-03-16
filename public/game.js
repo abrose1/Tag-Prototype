@@ -40,6 +40,19 @@ function updateScoreboard() {
     .filter(Boolean)
     .join('<br>');
   scoreboard.innerHTML = scores;
+
+  // Update player list
+  const playerList = document.getElementById('playerList');
+  const playerListHTML = players.map(player => 
+    `<div style="color: ${player.color}">${player.username}${player.id === gameState.it ? ' (IT)' : ''}</div>`
+  ).join('');
+  playerList.innerHTML = `<strong>Players:</strong><br>${playerListHTML}`;
+}
+
+function keepPlayerInBounds(player) {
+  player.x = Math.max(20, Math.min(canvas.width - 20, player.x));
+  player.y = Math.max(20, Math.min(canvas.height - 20, player.y));
+  return player;
 }
 
 function gameLoop() {

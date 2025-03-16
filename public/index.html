@@ -27,6 +27,14 @@
       z-index: 10;
     }
     #scoreboard { margin: 10px; }
+    #playerList {
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px;
+      border: 1px solid black;
+    }
     .instructions { margin: 10px; text-align: center; }
   </style>
 </head>
@@ -37,6 +45,7 @@
   </div>
   <canvas id="game" width="800" height="600"></canvas>
   <div id="scoreboard"></div>
+  <div id="playerList"></div>
   <div class="instructions">
     <p>Use WASD or Arrow keys to move</p>
     <p>If you're "it" (red), catch other players!</p>
