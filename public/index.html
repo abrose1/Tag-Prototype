@@ -18,13 +18,14 @@
     }
     #game { 
       border: none;
-      margin: 20px 0;
-      margin-left: 350px;
-      margin-right: 40px;
+      margin: 20px auto;
       border-radius: 12px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-      max-width: 100%;
+      max-width: calc(100% - 500px);
       height: auto;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
     }
     #login { 
       position: fixed;
@@ -89,14 +90,14 @@
     }
     .instructions { 
       position: fixed;
-      left: 40px;
+      left: 20px;
       top: 20px;
       text-align: left;
       background: white;
       padding: 15px 25px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      max-width: min(300px, 30vw);
+      width: 200px;
       font-size: clamp(12px, 2vw, 16px);
       overflow-y: auto;
       max-height: 80vh;
