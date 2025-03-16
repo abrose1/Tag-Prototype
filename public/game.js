@@ -100,7 +100,7 @@ socket.on('gameOver', (data) => {
 
   gameOverScreen.innerHTML = `
     <h2>Game Over!</h2>
-    <p>${data.loser} loses! They were "it" for 10 seconds!</p>
+    <p>${data.loser} loses! They were "it" for 15 seconds!</p>
   `;
   gameOverScreen.appendChild(playAgainButton);
   gameOverScreen.style.display = 'block';

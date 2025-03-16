@@ -170,7 +170,7 @@ io.on("connection", (socket) => {
   });
 });
 
-const LOSE_THRESHOLD = 10; // 10 seconds
+const LOSE_THRESHOLD = 15; // 15 seconds
 
 const gameLoop = setInterval(() => {
   // Increment score ONLY for the current "it" player
