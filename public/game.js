@@ -125,6 +125,7 @@ socket.on('resetGameResponse', (data) => {
   console.log('Client: Updating players:', data.players);
   gameState = data.gameState;
   players = data.players;
+  gameOverScreen.style.display = 'none';  // Ensure game over screen is hidden
   console.log('Client: Game state after reset:', { gameState, players });
 });
 

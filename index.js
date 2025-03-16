@@ -183,7 +183,8 @@ function resetGame() {
   
   // Reset game state but keep existing players
   console.log('Server: Resetting game state flags');
-  gameState.gameOver = false;
+  // Explicitly reset game over state
+  delete gameState.gameOver;  // Completely remove the property
   gameState.loser = null;
   gameState.scores = {};
   gameState.it = null;
