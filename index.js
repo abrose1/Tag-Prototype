@@ -164,17 +164,20 @@ const LOSE_THRESHOLD = 10; // 10 seconds
 
 const gameLoop = setInterval(() => {
   // Increment score ONLY for the current "it" player
-  Object.keys(gameState.scores).forEach((playerId) => {
-    if (playerId == gameState.it) {
-      gameState.scores[playerId] += 1 / 60;
-      if (gameState.scores[playerId] >= LOSE_THRESHOLD) {
-        gameState.gameOver = true;
-        gameState.loser = players.get(playerId).username;
-        io.emit("gameOver", { loser: gameState.loser });
+  // Only update scores and check for game over if the game is not already over
+  if (!gameState.gameOver) {
+    Object.keys(gameState.scores).forEach((playerId) => {
+      if (playerId == gameState.it) {
+        gameState.scores[playerId] += 1 / 60;
+        if (gameState.scores[playerId] >= LOSE_THRESHOLD) {
+          gameState.gameOver = true;
+          gameState.loser = players.get(playerId).username;
+          io.emit("gameOver", { loser: gameState.loser });
+        }
       }
-    }
-  });
-  io.emit("gameState", gameState);
+    });
+    io.emit("gameState", gameState);
+  }
 }, 1000 / 60);
 
 // Add reset game functionality
