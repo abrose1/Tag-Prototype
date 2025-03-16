@@ -118,16 +118,15 @@ io.on("connection", (socket) => {
 const gameLoop = setInterval(() => {
   // Increment score ONLY for the current "it" player
   Object.keys(gameState.scores).forEach((playerId) => {
-    if (playerId !== gameState.it) {
+    if (playerId == gameState.it) {
       gameState.scores[playerId] += 1 / 60;
+      console.log(playerId + ": increasing");
+    } else {
+      console.log(playerId + ": not increasing");
+      console.log(gameState.it + " is it");
     }
   });
-  // Add debug info
-  gameState.debug = {
-    currentIt: gameState.it,
-    playerScores: {...gameState.scores}
-  };
-  io.emit('gameState', gameState);
+  io.emit("gameState", gameState);
 }, 1000 / 60);
 
 http.listen(3000, "0.0.0.0", () => {
