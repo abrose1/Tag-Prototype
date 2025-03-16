@@ -95,8 +95,8 @@ io.on('connection', (socket) => {
 });
 
 const gameLoop = setInterval(() => {
-  if (gameState.it && gameState.scores[gameState.it] !== undefined) {
-    // Only increment score for the player who is currently "it"
+  // Only increment score for the current "it" player
+  if (gameState.it && players.has(gameState.it)) {
     gameState.scores[gameState.it] += 1/60;
   }
   io.emit('gameState', gameState);

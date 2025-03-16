@@ -57,11 +57,10 @@ function updateScoreboard() {
     const score = Math.floor(gameState.scores[player.id] || 0);
     const isIt = player.id === gameState.it;
     return `<div class="player-entry" style="color: ${isIt ? '#ffffff' : player.color}; background: ${isIt ? '#ff4444' : 'transparent'}; padding: 5px;">
-      ${player.username}${isIt ? ' (IT)' : ''} - ${score}s
+      ${player.username} ${isIt ? '(IT)' : ''} - ${score}s
     </div>`;
   }).join('');
-  playerList.innerHTML = `<strong>Players</strong><br>${playerListHTML}`;
-  scoreboard.style.display = 'none';
+  playerList.innerHTML = `<strong>Players & Time as IT</strong><br>${playerListHTML}`;
 }
 
 function keepPlayerInBounds(player) {
