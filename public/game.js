@@ -110,13 +110,12 @@ socket.on('gameOver', (data) => {
 
 function resetGame() {
   console.log('Client: Reset game clicked');
-  console.log('Client: Hiding game over screen');
+  gameState.gameOver = false;  // Reset game over state immediately
   gameOverScreen.style.display = 'none';
   console.log('Client: Emitting reset game event to server');
   socket.emit('resetGame');
   console.log('Client: Resetting game loop state');
   gameLoopStarted = true;
-  gameLoop();
   lastUpdate = Date.now();
 }
 
@@ -136,7 +135,8 @@ function gameLoop() {
   const delta = (now - lastUpdate) / 1000; // Convert to seconds
   lastUpdate = now;
 
-  if (gameState.gameOver) {
+  // Only show game over screen if game is over and screen is hidden
+  if (gameState.gameOver && gameOverScreen.style.display === 'none') {
     gameOverScreen.style.display = 'block';
     return;
   }
