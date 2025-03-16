@@ -88,15 +88,17 @@ io.on("connection", (socket) => {
     player.x = data.x;
     player.y = data.y;
 
-    // Check collision between moving player and "it" player
+    // Check collision between all players and "it" player
     const itPlayer = Array.from(players.values()).find(
       (p) => p.id === gameState.it,
     );
-    if (itPlayer && checkCollision(player, itPlayer)) {
-      if (player.id !== gameState.it) {
-        gameState.it = player.id;
-        io.emit("gameState", gameState);
-      }
+    if (itPlayer) {
+      Array.from(players.values()).forEach((otherPlayer) => {
+        if (otherPlayer.id !== gameState.it && checkCollision(otherPlayer, itPlayer)) {
+          gameState.it = otherPlayer.id;
+          io.emit("gameState", gameState);
+        }
+      });
     }
 
     io.emit("players", Array.from(players.values()));
