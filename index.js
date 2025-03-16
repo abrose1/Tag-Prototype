@@ -30,7 +30,6 @@ function checkCollision(p1, p2) {
 
 io.on('connection', (socket) => {
   const PLAYER_COLORS = [
-    '#FF4136', // Red
     '#2ECC40', // Green
     '#0074D9', // Blue
     '#B10DC9', // Purple
@@ -39,7 +38,8 @@ io.on('connection', (socket) => {
     '#FFDC00', // Yellow
     '#F012BE', // Magenta
     '#01FF70', // Lime
-    '#7FDBFF'  // Aqua
+    '#7FDBFF', // Aqua
+    '#E4E4E4'  // Silver
   ];
 
   const usedColors = new Set();
