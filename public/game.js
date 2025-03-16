@@ -1,4 +1,3 @@
-
 const socket = io();
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -8,6 +7,7 @@ let players = [];
 let gameState = {};
 let playerMovement = { x: 0, y: 0 };
 let localPlayer = null;
+let gameLoopStarted = false; // Flag to track game loop start
 
 function joinGame() {
   const username = document.getElementById('username').value.trim();
@@ -63,7 +63,7 @@ function keepPlayerInBounds(player) {
 
 function gameLoop() {
   if (!localPlayer) return;
-  
+
   if (playerMovement.x || playerMovement.y) {
     localPlayer.x = Math.max(20, Math.min(canvas.width - 20,
       localPlayer.x + playerMovement.x * 5));
@@ -99,10 +99,17 @@ socket.on('players', (serverPlayers) => {
   players = serverPlayers;
   localPlayer = players.find(p => p.id === socket.id);
   console.log('Local player:', localPlayer);
+
+  // Start the game loop when we first receive players
+  if (!gameLoopStarted) {
+    gameLoopStarted = true;
+    function startGame() {
+      gameLoop();
+    }
+    startGame();
+  }
 });
 
 socket.on('gameState', (state) => {
   gameState = state;
 });
-
-requestAnimationFrame(gameLoop);
