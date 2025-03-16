@@ -109,18 +109,18 @@ io.on("connection", (socket) => {
     const movingPlayer = players.get(socket.id);
     
     if (itPlayer && movingPlayer) {
-      if (checkCollision(movingPlayer, itPlayer)) {
-        if (movingPlayer.id !== gameState.it) {
-          gameState.it = movingPlayer.id;
-          io.emit("gameState", gameState);
-        } else if (movingPlayer.id === gameState.it) {
-          Array.from(players.values()).forEach((otherPlayer) => {
-            if (otherPlayer.id !== gameState.it && checkCollision(movingPlayer, otherPlayer)) {
-              gameState.it = otherPlayer.id;
-              io.emit("gameState", gameState);
-            }
-          });
-        }
+      if (movingPlayer.id === gameState.it) {
+        // If the moving player is "it", check collision with all other players
+        Array.from(players.values()).forEach((otherPlayer) => {
+          if (otherPlayer.id !== gameState.it && checkCollision(movingPlayer, otherPlayer)) {
+            gameState.it = otherPlayer.id;
+            io.emit("gameState", gameState);
+          }
+        });
+      } else if (checkCollision(movingPlayer, itPlayer)) {
+        // If a non-"it" player collides with "it"
+        gameState.it = movingPlayer.id;
+        io.emit("gameState", gameState);
       }
     }
 
