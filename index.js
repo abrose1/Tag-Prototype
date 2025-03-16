@@ -42,18 +42,30 @@ io.on('connection', (socket) => {
     '#7FDBFF'  // Aqua
   ];
 
-  let colorIndex = 0;
+  const usedColors = new Set();
+
+  function getAvailableColor() {
+    const availableColors = PLAYER_COLORS.filter(color => !usedColors.has(color));
+    if (availableColors.length > 0) {
+      const color = availableColors[Math.floor(Math.random() * availableColors.length)];
+      usedColors.add(color);
+      return color;
+    } else {
+      // If all colors are used, reuse a color
+      return PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
+    }
+  }
+
 
   socket.on('join', (username) => {
-    const originalColor = PLAYER_COLORS[colorIndex % PLAYER_COLORS.length];
-    colorIndex++;
+    const color = getAvailableColor();
     const player = {
       id: socket.id,
       username,
       x: getRandomPosition().x,
       y: getRandomPosition().y,
-      color: originalColor,
-      originalColor: originalColor
+      color: color,
+      originalColor: color
     };
 
     players.set(socket.id, player);
