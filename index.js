@@ -70,15 +70,15 @@ io.on('connection', (socket) => {
     player.x = data.x;
     player.y = data.y;
 
-    // Check collision for both "it" and non-"it" players
-    for (const [id, otherPlayer] of players) {
-      if (id !== socket.id && checkCollision(player, otherPlayer)) {
-        if (gameState.it === socket.id || gameState.it === id) {
-          // Transfer "it" status to the non-"it" player
-          gameState.it = (gameState.it === id) ? socket.id : id;
-          io.emit('gameState', gameState);
-          break;
-        }
+    // Check if this player is touching the "it" player
+    const itPlayer = Array.from(players.values()).find(p => p.id === gameState.it);
+    if (itPlayer && checkCollision(player, itPlayer)) {
+      // If this player isn't "it", make them "it"
+      if (player.id !== gameState.it) {
+        gameState.it = player.id;
+        io.emit('gameState', gameState);
+      }
+    }
       }
     }
 
