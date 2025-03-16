@@ -89,10 +89,20 @@ io.on("connection", (socket) => {
       originalColor: color,
     };
 
+    // If this is the first player joining, reset the game state
+    if (players.size === 0) {
+      gameState = {
+        it: socket.id,
+        scores: {},
+        gameOver: false,
+        loser: null
+      };
+    }
+
     players.set(socket.id, player);
     gameState.scores[socket.id] = 0;
 
-    if (players.size === 1 || !gameState.it) {
+    if (!gameState.it) {
       gameState.it = socket.id;
     }
 
