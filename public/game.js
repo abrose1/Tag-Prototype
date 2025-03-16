@@ -184,13 +184,12 @@ socket.on('players', (serverPlayers) => {
   localPlayer = players.find(p => p.id === socket.id);
   console.log('Local player:', localPlayer);
 
-  // Start the game loop when we first receive players
-  if (!gameLoopStarted) {
+  // Start/restart the game loop when we receive players
+  if (localPlayer && (!gameLoopStarted || gameState.gameOver === undefined)) {
     gameLoopStarted = true;
-    function startGame() {
-      gameLoop();
-    }
-    startGame();
+    lastUpdate = Date.now();
+    playerMovement = { x: 0, y: 0 };
+    requestAnimationFrame(gameLoop);
   }
 });
 
