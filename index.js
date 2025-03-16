@@ -1,25 +1,25 @@
-const express = require('express');
+const express = require("express");
 const app = express();
-const http = require('http').createServer(app);
-const io = require('socket.io')(http);
+const http = require("http").createServer(app);
+const io = require("socket.io")(http);
 
-app.use(express.static('public'));
+app.use(express.static("public"));
 
 const players = new Map();
 const gameState = {
   it: null,
-  scores: {}
+  scores: {},
 };
 
 function getRandomPosition() {
   return {
-    x: Math.random() * (760) + 20,
-    y: Math.random() * (560) + 20
+    x: Math.random() * 760 + 20,
+    y: Math.random() * 560 + 20,
   };
 }
 
 function getRandomColor() {
-  return '#' + Math.floor(Math.random()*16777215).toString(16);
+  return "#" + Math.floor(Math.random() * 16777215).toString(16);
 }
 
 function checkCollision(p1, p2) {
@@ -28,26 +28,29 @@ function checkCollision(p1, p2) {
   return Math.sqrt(dx * dx + dy * dy) < 40;
 }
 
-io.on('connection', (socket) => {
+io.on("connection", (socket) => {
   const PLAYER_COLORS = [
-    '#2ECC40', // Green
-    '#0074D9', // Blue
-    '#B10DC9', // Purple
-    '#FF851B', // Orange
-    '#39CCCC', // Teal
-    '#FFDC00', // Yellow
-    '#F012BE', // Magenta
-    '#01FF70', // Lime
-    '#7FDBFF', // Aqua
-    '#E4E4E4'  // Silver
+    "#2ECC40", // Green
+    "#0074D9", // Blue
+    "#B10DC9", // Purple
+    "#FF851B", // Orange
+    "#39CCCC", // Teal
+    "#FFDC00", // Yellow
+    "#F012BE", // Magenta
+    "#01FF70", // Lime
+    "#7FDBFF", // Aqua
+    "#E4E4E4", // Silver
   ];
 
   const usedColors = new Set();
 
   function getAvailableColor() {
-    const availableColors = PLAYER_COLORS.filter(color => !usedColors.has(color));
+    const availableColors = PLAYER_COLORS.filter(
+      (color) => !usedColors.has(color),
+    );
     if (availableColors.length > 0) {
-      const color = availableColors[Math.floor(Math.random() * availableColors.length)];
+      const color =
+        availableColors[Math.floor(Math.random() * availableColors.length)];
       usedColors.add(color);
       return color;
     } else {
@@ -56,8 +59,7 @@ io.on('connection', (socket) => {
     }
   }
 
-
-  socket.on('join', (username) => {
+  socket.on("join", (username) => {
     const color = getAvailableColor();
     const player = {
       id: socket.id,
@@ -65,7 +67,7 @@ io.on('connection', (socket) => {
       x: getRandomPosition().x,
       y: getRandomPosition().y,
       color: color,
-      originalColor: color
+      originalColor: color,
     };
 
     players.set(socket.id, player);
@@ -75,11 +77,11 @@ io.on('connection', (socket) => {
       gameState.it = socket.id;
     }
 
-    io.emit('players', Array.from(players.values()));
-    io.emit('gameState', gameState);
+    io.emit("players", Array.from(players.values()));
+    io.emit("gameState", gameState);
   });
 
-  socket.on('move', (data) => {
+  socket.on("move", (data) => {
     const player = players.get(socket.id);
     if (!player) return;
 
@@ -87,18 +89,20 @@ io.on('connection', (socket) => {
     player.y = data.y;
 
     // Check collision between moving player and "it" player
-    const itPlayer = Array.from(players.values()).find(p => p.id === gameState.it);
+    const itPlayer = Array.from(players.values()).find(
+      (p) => p.id === gameState.it,
+    );
     if (itPlayer && checkCollision(player, itPlayer)) {
       if (player.id !== gameState.it) {
         gameState.it = player.id;
-        io.emit('gameState', gameState);
+        io.emit("gameState", gameState);
       }
     }
 
-    io.emit('players', Array.from(players.values()));
+    io.emit("players", Array.from(players.values()));
   });
 
-  socket.on('disconnect', () => {
+  socket.on("disconnect", () => {
     players.delete(socket.id);
     delete gameState.scores[socket.id];
 
@@ -106,21 +110,23 @@ io.on('connection', (socket) => {
       gameState.it = Array.from(players.keys())[0];
     }
 
-    io.emit('players', Array.from(players.values()));
-    io.emit('gameState', gameState);
+    io.emit("players", Array.from(players.values()));
+    io.emit("gameState", gameState);
   });
 });
 
 const gameLoop = setInterval(() => {
   // Increment score ONLY for the current "it" player
-  Object.keys(gameState.scores).forEach(playerId => {
-    if (playerId === gameState.it) {
-      gameState.scores[playerId] += 1/60;
+  Object.keys(gameState.scores).forEach((playerId) => {
+    if (playerId !== gameState.it) {
+      gameState.scores[playerId] += 1 / 60;
+      console.log("hello");
     }
+    console.log("world");
   });
-  io.emit('gameState', gameState);
-}, 1000/60);
+  io.emit("gameState", gameState);
+}, 1000 / 60);
 
-http.listen(3000, '0.0.0.0', () => {
-  console.log('Server running on port 3000');
+http.listen(3000, "0.0.0.0", () => {
+  console.log("Server running on port 3000");
 });
