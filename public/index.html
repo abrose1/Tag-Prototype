@@ -91,21 +91,52 @@
       margin: 8px 0;
       color: #444;
     }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
 </head>
 <body>
-  <main>
+  <main role="main" aria-label="Tag Game Interface">
     <h1 class="visually-hidden">Multiplayer Tag Game</h1>
-    <div id="login" role="dialog" aria-labelledby="login-title">
+    <div id="login" role="dialog" aria-labelledby="login-title" aria-describedby="login-description">
       <h2 id="login-title" class="visually-hidden">Join Game</h2>
+      <p id="login-description" class="visually-hidden">Enter your username to join the multiplayer tag game</p>
       <label for="username" class="visually-hidden">Username</label>
-      <input type="text" id="username" placeholder="Enter username" aria-required="true">
-      <button onclick="joinGame()" aria-label="Join game with entered username">Join Game</button>
+      <input 
+        type="text" 
+        id="username" 
+        placeholder="Enter username" 
+        aria-required="true"
+        aria-invalid="false"
+        aria-describedby="username-description">
+      <span id="username-description" class="visually-hidden">Choose a username to identify yourself in the game</span>
+      <button 
+        onclick="joinGame()" 
+        aria-label="Join game with entered username"
+        role="button"
+        aria-haspopup="false">Join Game</button>
     </div>
-    <canvas id="game" width="800" height="600" role="application" aria-label="Game area"></canvas>
-    <div id="scoreboard" aria-live="polite"></div>
-    <div id="playerList" role="region" aria-label="Scoreboard"></div>
-    <div class="instructions" role="region" aria-label="Game instructions">
+    <canvas 
+      id="game" 
+      width="800" 
+      height="600" 
+      role="application" 
+      aria-label="Game area"
+      aria-description="Interactive game area where players move around to play tag">
+    </canvas>
+    <div id="scoreboard" aria-live="polite" role="status" aria-atomic="true"></div>
+    <div id="playerList" role="region" aria-label="Live scoreboard" aria-live="polite" aria-atomic="true"></div>
+    <div class="instructions" role="region" aria-label="Game instructions" aria-describedby="instructions-description">
+      <div id="instructions-description" class="visually-hidden">Important game rules and controls</div>
     <p>Use WASD or Arrow keys to move</p>
     <p>If you're "it" (red), catch other players!</p>
     <p>Being "it" for 15 seconds means you lose</p>

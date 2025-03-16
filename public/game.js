@@ -104,6 +104,8 @@ socket.on('gameOver', (data) => {
   playAgainButton.id = 'playAgainButton';
   playAgainButton.style.cssText = 'padding: 10px 20px; margin-top: 10px; cursor: pointer;';
   playAgainButton.textContent = 'Play Again';
+  playAgainButton.setAttribute('role', 'button');
+  playAgainButton.setAttribute('aria-label', 'Start a new game');
   playAgainButton.onclick = () => {
     console.log('Play Again button clicked - direct handler');
     resetGame();
