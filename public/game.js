@@ -100,12 +100,19 @@ socket.on('gameOver', (data) => {
 });
 
 function resetGame() {
+  console.log('Client: Reset game clicked');
   gameOverScreen.style.display = 'none';
   socket.emit('resetGame');
   gameLoopStarted = true;
   gameLoop();
   lastUpdate = Date.now();
 }
+
+socket.on('resetGameResponse', (data) => {
+  console.log('Client: Received reset game response', data);
+  gameState = data.gameState;
+  players = data.players;
+});
 
 function gameLoop() {
   if (!localPlayer) return;

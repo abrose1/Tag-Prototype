@@ -150,7 +150,13 @@ io.on("connection", (socket) => {
   });
 
   socket.on("resetGame", () => {
+    console.log('Server: Reset game received');
     resetGame();
+    console.log('Server: Reset game complete', { gameState, players: Array.from(players.values()) });
+    io.emit('resetGameResponse', { 
+      gameState, 
+      players: Array.from(players.values()) 
+    });
   });
 });
 
