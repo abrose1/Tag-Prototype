@@ -129,5 +129,4 @@ socket.on('players', (serverPlayers) => {
 
 socket.on('gameState', (state) => {
   gameState = state;
-  console.log('Game State Debug:', state.debug);
 });

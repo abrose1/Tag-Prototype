@@ -120,10 +120,6 @@ const gameLoop = setInterval(() => {
   Object.keys(gameState.scores).forEach((playerId) => {
     if (playerId == gameState.it) {
       gameState.scores[playerId] += 1 / 60;
-      console.log(playerId + ": increasing");
-    } else {
-      console.log(playerId + ": not increasing");
-      console.log(gameState.it + " is it");
     }
   });
   io.emit("gameState", gameState);
