@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiplayer Tag Game</title>
+  <style>
+    body { margin: 0; display: flex; flex-direction: column; align-items: center; }
+    #game { border: 1px solid black; }
+    #login { margin: 20px; }
+    #scoreboard { margin: 10px; }
+    .instructions { margin: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="login">
+    <input type="text" id="username" placeholder="Enter username">
+    <button onclick="joinGame()">Join Game</button>
+  </div>
+  <canvas id="game" width="800" height="600"></canvas>
+  <div id="scoreboard"></div>
+  <div class="instructions">
+    <p>Use WASD or Arrow keys to move</p>
+    <p>If you're "it" (red), catch other players!</p>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>

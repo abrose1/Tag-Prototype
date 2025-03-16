@@ -1,0 +1,89 @@
+
+const socket = io();
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const scoreboard = document.getElementById('scoreboard');
+
+let players = [];
+let gameState = {};
+let playerMovement = { x: 0, y: 0 };
+let localPlayer = null;
+
+function joinGame() {
+  const username = document.getElementById('username').value.trim();
+  if (username) {
+    document.getElementById('login').style.display = 'none';
+    socket.emit('join', username);
+  }
+}
+
+function drawPlayer(player) {
+  ctx.beginPath();
+  ctx.arc(player.x, player.y, 20, 0, Math.PI * 2);
+  ctx.fillStyle = player.id === gameState.it ? 'red' : player.color;
+  ctx.fill();
+  ctx.strokeStyle = 'black';
+  ctx.stroke();
+  ctx.closePath();
+
+  ctx.fillStyle = 'black';
+  ctx.textAlign = 'center';
+  ctx.fillText(player.username, player.x, player.y - 30);
+}
+
+function updateScoreboard() {
+  const scores = Object.entries(gameState.scores)
+    .map(([id, score]) => {
+      const player = players.find(p => p.id === id);
+      return player ? `${player.username}: ${Math.floor(score)}s` : '';
+    })
+    .filter(Boolean)
+    .join('<br>');
+  scoreboard.innerHTML = scores;
+}
+
+function gameLoop() {
+  if (!localPlayer) return;
+  
+  if (playerMovement.x || playerMovement.y) {
+    localPlayer.x = Math.max(20, Math.min(canvas.width - 20,
+      localPlayer.x + playerMovement.x * 5));
+    localPlayer.y = Math.max(20, Math.min(canvas.height - 20,
+      localPlayer.y + playerMovement.y * 5));
+    socket.emit('move', { x: localPlayer.x, y: localPlayer.y });
+  }
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  players.forEach(drawPlayer);
+  updateScoreboard();
+  requestAnimationFrame(gameLoop);
+}
+
+document.addEventListener('keydown', (e) => {
+  switch(e.key.toLowerCase()) {
+    case 'w': case 'arrowup': playerMovement.y = -1; break;
+    case 's': case 'arrowdown': playerMovement.y = 1; break;
+    case 'a': case 'arrowleft': playerMovement.x = -1; break;
+    case 'd': case 'arrowright': playerMovement.x = 1; break;
+  }
+});
+
+document.addEventListener('keyup', (e) => {
+  switch(e.key.toLowerCase()) {
+    case 'w': case 'arrowup': case 's': case 'arrowdown':
+      playerMovement.y = 0; break;
+    case 'a': case 'arrowleft': case 'd': case 'arrowright':
+      playerMovement.x = 0; break;
+  }
+});
+
+socket.on('players', (serverPlayers) => {
+  players = serverPlayers;
+  localPlayer = players.find(p => p.id === socket.id);
+});
+
+socket.on('gameState', (state) => {
+  gameState = state;
+});
+
+requestAnimationFrame(gameLoop);
