@@ -11,7 +11,7 @@ let gameLoopStarted = false;
 let lastUpdate = Date.now();
 const MOVEMENT_SPEED = 200;
 let previousPositions = new Map(); // Store previous positions for interpolation
-const INTERPOLATION_FACTOR = 0.3; // Adjust this to control smoothing (0-1)
+const INTERPOLATION_FACTOR = 0.8; // Adjust this to control smoothing (0-1)
 
 function joinGame() {
   const username = document.getElementById('username').value.trim();
