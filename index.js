@@ -95,10 +95,8 @@ io.on('connection', (socket) => {
 });
 
 const gameLoop = setInterval(() => {
-  for (const [id, _] of players) {
-    if (id !== gameState.it) {
-      gameState.scores[id] += 1/60;
-    }
+  if (gameState.it && gameState.scores[gameState.it] !== undefined) {
+    gameState.scores[gameState.it] += 1/60;
   }
   io.emit('gameState', gameState);
 }, 1000/60);
