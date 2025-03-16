@@ -14,9 +14,13 @@ const gameState = {
 
 function getRandomPosition() {
   return {
-    x: Math.random() * (760) + 20, // Keep 20px from edges
-    y: Math.random() * (560) + 20  // Keep 20px from edges
+    x: Math.random() * (760) + 20,
+    y: Math.random() * (560) + 20
   };
+}
+
+function getRandomColor() {
+  return '#' + Math.floor(Math.random()*16777215).toString(16);
 }
 
 function checkCollision(p1, p2) {
@@ -27,12 +31,14 @@ function checkCollision(p1, p2) {
 
 io.on('connection', (socket) => {
   socket.on('join', (username) => {
+    const originalColor = getRandomColor();
     const player = {
       id: socket.id,
       username,
       x: getRandomPosition().x,
       y: getRandomPosition().y,
-      color: '#' + Math.floor(Math.random()*16777215).toString(16)
+      color: originalColor,
+      originalColor: originalColor
     };
     
     players.set(socket.id, player);

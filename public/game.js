@@ -7,7 +7,9 @@ let players = [];
 let gameState = {};
 let playerMovement = { x: 0, y: 0 };
 let localPlayer = null;
-let gameLoopStarted = false; // Flag to track game loop start
+let gameLoopStarted = false;
+let lastUpdate = Date.now();
+const MOVEMENT_SPEED = 200; // pixels per second // Flag to track game loop start
 
 function joinGame() {
   const username = document.getElementById('username').value.trim();
@@ -26,7 +28,7 @@ socket.on('connect', () => {
 function drawPlayer(player) {
   ctx.beginPath();
   ctx.arc(player.x, player.y, 20, 0, Math.PI * 2);
-  ctx.fillStyle = player.id === gameState.it ? 'red' : player.color;
+  ctx.fillStyle = player.id === gameState.it ? 'red' : player.originalColor;
   ctx.fill();
   ctx.strokeStyle = 'black';
   ctx.stroke();
@@ -64,11 +66,18 @@ function keepPlayerInBounds(player) {
 function gameLoop() {
   if (!localPlayer) return;
 
+  const now = Date.now();
+  const delta = (now - lastUpdate) / 1000; // Convert to seconds
+  lastUpdate = now;
+
   if (playerMovement.x || playerMovement.y) {
+    const moveX = playerMovement.x * MOVEMENT_SPEED * delta;
+    const moveY = playerMovement.y * MOVEMENT_SPEED * delta;
+    
     localPlayer.x = Math.max(20, Math.min(canvas.width - 20,
-      localPlayer.x + playerMovement.x * 5));
+      localPlayer.x + moveX));
     localPlayer.y = Math.max(20, Math.min(canvas.height - 20,
-      localPlayer.y + playerMovement.y * 5));
+      localPlayer.y + moveY));
     socket.emit('move', { x: localPlayer.x, y: localPlayer.y });
   }
 
