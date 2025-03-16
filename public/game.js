@@ -91,12 +91,18 @@ document.body.appendChild(gameOverScreen);
 socket.on('gameOver', (data) => {
   gameOverScreen.innerHTML = `
     <h2>Game Over!</h2>
-    <p>${data.loser} loses! They were "it" for 30 seconds!</p>
-    <button onclick="resetGame()" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">
+    <p>${data.loser} loses! They were "it" for 10 seconds!</p>
+    <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">
       Play Again
     </button>
   `;
   gameOverScreen.style.display = 'block';
+  
+  // Add click handler after creating the button
+  document.getElementById('playAgainButton').addEventListener('click', () => {
+    console.log('Play Again button clicked');
+    resetGame();
+  });
 });
 
 function resetGame() {
