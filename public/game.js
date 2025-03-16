@@ -91,7 +91,7 @@ document.body.appendChild(gameOverScreen);
 socket.on('gameOver', (data) => {
   gameOverScreen.innerHTML = `
     <h2>Game Over!</h2>
-    <p>${data.loser} got caught for too long!</p>
+    <p>${data.loser} loses! They were "it" for 30 seconds!</p>
     <button onclick="resetGame()" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">
       Play Again
     </button>

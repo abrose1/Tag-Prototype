@@ -178,13 +178,17 @@ function resetGame() {
   gameState.scores = {};
   gameState.it = null;
   
-  // Reset all player positions and scores
+  // Reset all player positions, scores, and clear tag history
   players.forEach(player => {
     const newPos = getRandomPosition();
     player.x = newPos.x;
     player.y = newPos.y;
     gameState.scores[player.id] = 0;
   });
+  
+  // Clear collision and tag history
+  collisionStates.clear();
+  lastTaggedBy.clear();
   
   if (players.size > 0) {
     gameState.it = Array.from(players.keys())[Math.floor(Math.random() * players.size)];
