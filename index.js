@@ -120,11 +120,14 @@ const gameLoop = setInterval(() => {
   Object.keys(gameState.scores).forEach((playerId) => {
     if (playerId !== gameState.it) {
       gameState.scores[playerId] += 1 / 60;
-      console.log("hello");
     }
-    console.log("world");
   });
-  io.emit("gameState", gameState);
+  // Add debug info
+  gameState.debug = {
+    currentIt: gameState.it,
+    playerScores: {...gameState.scores}
+  };
+  io.emit('gameState', gameState);
 }, 1000 / 60);
 
 http.listen(3000, "0.0.0.0", () => {
