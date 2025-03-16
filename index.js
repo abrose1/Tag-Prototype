@@ -22,10 +22,24 @@ function getRandomColor() {
   return "#" + Math.floor(Math.random() * 16777215).toString(16);
 }
 
+const collisionStates = new Map(); // Track who is colliding with whom
+
 function checkCollision(p1, p2) {
   const dx = p1.x - p2.x;
   const dy = p1.y - p2.y;
-  return Math.sqrt(dx * dx + dy * dy) < 40;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+  const collisionKey = [p1.id, p2.id].sort().join('-');
+  const wasColliding = collisionStates.get(collisionKey);
+  const isColliding = distance < 40;
+  
+  // Only return true when players first collide
+  if (isColliding && !wasColliding) {
+    collisionStates.set(collisionKey, true);
+    return true;
+  } else if (!isColliding && wasColliding) {
+    collisionStates.set(collisionKey, false);
+  }
+  return false;
 }
 
 io.on("connection", (socket) => {
