@@ -69,17 +69,22 @@
       border-radius: 6px;
       font-weight: 500;
       transition: transform 0.2s;
+      background: #25C9D0;
+      color: white;
     }
     .player-entry:hover {
       transform: translateX(4px);
     }
     .instructions { 
-      margin: 20px;
-      text-align: center;
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      text-align: left;
       background: white;
       padding: 15px 25px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 300px;
     }
     .instructions p {
       margin: 8px 0;
@@ -98,6 +103,8 @@
   <div class="instructions">
     <p>Use WASD or Arrow keys to move</p>
     <p>If you're "it" (red), catch other players!</p>
+    <p>Being "it" for 15 seconds means you lose</p>
+    <p>No tag backs - you can't tag the person who just tagged you!</p>
   </div>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/game.js"></script>
