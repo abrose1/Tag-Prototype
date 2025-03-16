@@ -62,7 +62,7 @@ function updateScoreboard() {
       ${player.username} ${isIt ? '(IT)' : ''} - ${score}s
     </div>`;
   }).join('');
-  playerList.innerHTML = `<strong>Players & Time as IT</strong><br>${playerListHTML}`;
+  playerList.innerHTML = `<strong>Scoreboard</strong><br>${playerListHTML}`;
 }
 
 function keepPlayerInBounds(player) {
@@ -78,9 +78,10 @@ gameOverScreen.style.cssText = `
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.95);
-  padding: 20px;
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
   text-align: center;
   display: none;
   z-index: 100;
