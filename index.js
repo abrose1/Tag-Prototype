@@ -194,8 +194,6 @@ function resetGame() {
   io.emit("players", Array.from(players.values()));
 }
 
-io.on("connection", (socket) => {
-
 http.listen(3000, "0.0.0.0", () => {
   console.log("Server running on port 3000");
 });
