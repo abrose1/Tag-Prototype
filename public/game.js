@@ -56,9 +56,8 @@ function updateScoreboard() {
   const playerListHTML = players.map(player => {
     const score = Math.floor(gameState.scores[player.id] || 0);
     const isIt = player.id === gameState.it;
-    const displayScore = isIt ? score : Math.floor(gameState.scores[player.id] || 0);
     return `<div class="player-entry" style="color: ${isIt ? '#ffffff' : player.color}; background: ${isIt ? '#ff4444' : 'transparent'}; padding: 5px;">
-      ${player.username}${isIt ? ' (IT)' : ''} - ${displayScore}s
+      ${player.username}${isIt ? ' (IT)' : ''} - ${score}s
     </div>`;
   }).join('');
   playerList.innerHTML = `<strong>Players</strong><br>${playerListHTML}`;
