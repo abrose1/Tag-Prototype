@@ -102,6 +102,11 @@ socket.on('gameOver', (data) => {
 function resetGame() {
   gameOverScreen.style.display = 'none';
   socket.emit('resetGame');
+  // Make sure game loop continues after reset
+  if (!gameLoopStarted) {
+    gameLoopStarted = true;
+    gameLoop();
+  }
 }
 
 function gameLoop() {

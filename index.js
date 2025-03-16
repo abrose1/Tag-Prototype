@@ -173,27 +173,32 @@ const gameLoop = setInterval(() => {
 
 // Add reset game functionality
 function resetGame() {
+  // Reset game state but keep existing players
   gameState.gameOver = false;
   gameState.loser = null;
   gameState.scores = {};
   gameState.it = null;
   
-  // Reset all player positions, scores, and clear tag history
+  // Regenerate positions for all existing players and reset their scores
   players.forEach(player => {
     const newPos = getRandomPosition();
     player.x = newPos.x;
     player.y = newPos.y;
     gameState.scores[player.id] = 0;
+    // Restore original color in case it was changed
+    player.color = player.originalColor;
   });
   
   // Clear collision and tag history
   collisionStates.clear();
   lastTaggedBy.clear();
   
+  // Pick a random player to be "it"
   if (players.size > 0) {
     gameState.it = Array.from(players.keys())[Math.floor(Math.random() * players.size)];
   }
   
+  // Send updates to all clients
   io.emit("gameState", gameState);
   io.emit("players", Array.from(players.values()));
 }
