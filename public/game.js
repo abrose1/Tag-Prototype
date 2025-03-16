@@ -42,8 +42,12 @@ function drawPlayer(player) {
   ctx.stroke();
   ctx.closePath();
 
-  ctx.fillStyle = player.id === gameState.it ? 'white' : 'black';
+  ctx.font = '14px Arial';
+  ctx.fillStyle = 'black';
   ctx.textAlign = 'center';
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 3;
+  ctx.strokeText(player.username, interpolatedX, interpolatedY - 30);
   ctx.fillText(player.username, interpolatedX, interpolatedY - 30);
 }
 
