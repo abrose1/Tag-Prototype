@@ -32,21 +32,13 @@ function checkCollision(p1, p2) {
   const collisionKey = [p1.id, p2.id].sort().join('-');
   const wasColliding = collisionStates.get(collisionKey);
   const isColliding = distance < 40;
-  
-  // Check if this pair is in cooldown
-  if (tagCooldowns.has(collisionKey)) {
-    return false;
-  }
-  
-  // Only return true when players first collide
+
   if (isColliding && !wasColliding) {
+    // Only register collision on first contact
     collisionStates.set(collisionKey, true);
-    // Set a cooldown for this pair
-    tagCooldowns.set(collisionKey, true);
-    // Remove cooldown when players separate
-    setTimeout(() => tagCooldowns.delete(collisionKey), 1000);
     return true;
   } else if (!isColliding && wasColliding) {
+    // Clear collision state when players separate
     collisionStates.set(collisionKey, false);
   }
   return false;
