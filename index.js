@@ -1,4 +1,3 @@
-
 const express = require('express');
 const app = express();
 const http = require('http').createServer(app);
@@ -37,9 +36,9 @@ io.on('connection', (socket) => {
     '#7E5EA8', // Purple
     '#C3933F'  // Gold
   ];
-  
+
   let colorIndex = 0;
-  
+
   socket.on('join', (username) => {
     const originalColor = PLAYER_COLORS[colorIndex % PLAYER_COLORS.length];
     colorIndex++;
@@ -51,7 +50,7 @@ io.on('connection', (socket) => {
       color: originalColor,
       originalColor: originalColor
     };
-    
+
     players.set(socket.id, player);
     gameState.scores[socket.id] = 0;
 
@@ -70,15 +69,12 @@ io.on('connection', (socket) => {
     player.x = data.x;
     player.y = data.y;
 
-    // Check if this player is touching the "it" player
+    // Check collision between moving player and "it" player
     const itPlayer = Array.from(players.values()).find(p => p.id === gameState.it);
     if (itPlayer && checkCollision(player, itPlayer)) {
-      // If this player isn't "it", make them "it"
       if (player.id !== gameState.it) {
         gameState.it = player.id;
         io.emit('gameState', gameState);
-      }
-    }
       }
     }
 
@@ -88,11 +84,11 @@ io.on('connection', (socket) => {
   socket.on('disconnect', () => {
     players.delete(socket.id);
     delete gameState.scores[socket.id];
-    
+
     if (gameState.it === socket.id && players.size > 0) {
       gameState.it = Array.from(players.keys())[0];
     }
-    
+
     io.emit('players', Array.from(players.values()));
     io.emit('gameState', gameState);
   });
