@@ -9,7 +9,9 @@ let playerMovement = { x: 0, y: 0 };
 let localPlayer = null;
 let gameLoopStarted = false;
 let lastUpdate = Date.now();
-const MOVEMENT_SPEED = 200; // pixels per second // Flag to track game loop start
+const MOVEMENT_SPEED = 200;
+let previousPositions = new Map(); // Store previous positions for interpolation
+const INTERPOLATION_FACTOR = 0.3; // Adjust this to control smoothing (0-1)
 
 function joinGame() {
   const username = document.getElementById('username').value.trim();
@@ -26,8 +28,14 @@ socket.on('connect', () => {
 });
 
 function drawPlayer(player) {
+  const prevPos = previousPositions.get(player.id) || { x: player.x, y: player.y };
+  const interpolatedX = prevPos.x + (player.x - prevPos.x) * INTERPOLATION_FACTOR;
+  const interpolatedY = prevPos.y + (player.y - prevPos.y) * INTERPOLATION_FACTOR;
+  
+  previousPositions.set(player.id, { x: interpolatedX, y: interpolatedY });
+
   ctx.beginPath();
-  ctx.arc(player.x, player.y, 20, 0, Math.PI * 2);
+  ctx.arc(interpolatedX, interpolatedY, 20, 0, Math.PI * 2);
   ctx.fillStyle = player.id === gameState.it ? 'red' : player.originalColor;
   ctx.fill();
   ctx.strokeStyle = 'black';
@@ -36,7 +44,7 @@ function drawPlayer(player) {
 
   ctx.fillStyle = 'black';
   ctx.textAlign = 'center';
-  ctx.fillText(player.username, player.x, player.y - 30);
+  ctx.fillText(player.username, interpolatedX, interpolatedY - 30);
 }
 
 function updateScoreboard() {
