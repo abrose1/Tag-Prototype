@@ -11,7 +11,7 @@ let gameLoopStarted = false;
 let lastUpdate = Date.now();
 const MOVEMENT_SPEED = 200;
 let previousPositions = new Map(); // Store previous positions for interpolation
-const INTERPOLATION_FACTOR = 0.8; // Adjust this to control smoothing (0-1)
+const INTERPOLATION_FACTOR = 0.3; // Adjust this to control smoothing (0-1)
 
 function joinGame() {
   const username = document.getElementById('username').value.trim();
@@ -184,12 +184,13 @@ socket.on('players', (serverPlayers) => {
   localPlayer = players.find(p => p.id === socket.id);
   console.log('Local player:', localPlayer);
 
-  // Start/restart the game loop when we receive players
-  if (localPlayer && (!gameLoopStarted || gameState.gameOver === undefined)) {
+  // Start the game loop when we first receive players
+  if (!gameLoopStarted) {
     gameLoopStarted = true;
-    lastUpdate = Date.now();
-    playerMovement = { x: 0, y: 0 };
-    requestAnimationFrame(gameLoop);
+    function startGame() {
+      gameLoop();
+    }
+    startGame();
   }
 });
 
