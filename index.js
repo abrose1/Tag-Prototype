@@ -112,13 +112,9 @@ io.on('connection', (socket) => {
 });
 
 const gameLoop = setInterval(() => {
-  // Increment scores for all players except "it"
-  if (gameState.it) {
-    players.forEach((player) => {
-      if (player.id === gameState.it) {
-        gameState.scores[player.id] += 1/60;
-      }
-    });
+  // Increment score for "it" player only
+  if (gameState.it && gameState.scores[gameState.it] !== undefined) {
+    gameState.scores[gameState.it] += 1/60;
   }
   io.emit('gameState', gameState);
 }, 1000/60);
