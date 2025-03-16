@@ -126,12 +126,15 @@ socket.on('resetGameResponse', (data) => {
   gameState = data.gameState;
   players = data.players;
   gameOverScreen.style.display = 'none';  // Ensure game over screen is hidden
+  requestAnimationFrame(gameLoop); // Restart the game loop
   console.log('Client: Game state after reset:', { gameState, players });
 });
 
 function gameLoop() {
-  if (!localPlayer || gameState.gameOver) {
-    if (gameState.gameOver && gameOverScreen.style.display === 'none') {
+  if (!localPlayer) return;
+  
+  if (gameState.gameOver) {
+    if (gameOverScreen.style.display === 'none') {
       gameOverScreen.style.display = 'block';
       updateScoreboard(); // One final scoreboard update
     }
