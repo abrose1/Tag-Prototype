@@ -89,24 +89,32 @@ io.on("connection", (socket) => {
       originalColor: color,
     };
 
-    // If this is the first player joining or game was over, reset the game state
-    if (players.size === 0 || gameState.gameOver) {
+    // Always set up initial game state for first player
+    if (players.size === 0) {
       gameState = {
         it: socket.id,
         scores: {},
         gameOver: false,
         loser: null
       };
-      // Clear collision and tag history on fresh start
+      collisionStates.clear();
+      lastTaggedBy.clear();
+    } else if (gameState.gameOver) {
+      // Reset game if joining after game over
+      gameState = {
+        it: socket.id,
+        scores: {},
+        gameOver: false,
+        loser: null
+      };
       collisionStates.clear();
       lastTaggedBy.clear();
     }
 
     players.set(socket.id, player);
-    // Always ensure the joining player has a score initialized
-    gameState.scores[socket.id] = 0;
     gameState.scores[socket.id] = 0;
 
+    // Ensure there's always someone "it"
     if (!gameState.it) {
       gameState.it = socket.id;
     }
