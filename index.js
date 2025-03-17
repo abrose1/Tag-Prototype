@@ -103,6 +103,8 @@ io.on("connection", (socket) => {
     }
 
     players.set(socket.id, player);
+    // Always ensure the joining player has a score initialized
+    gameState.scores[socket.id] = 0;
     gameState.scores[socket.id] = 0;
 
     if (!gameState.it) {
