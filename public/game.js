@@ -159,7 +159,7 @@ function gameLoop() {
   lastUpdate = now;
 
   if (playerMovement.x || playerMovement.y) {
-    const speedMultiplier = (localPlayer.id === gameState.it) ? 1.1 : 1;
+    const speedMultiplier = (localPlayer.id === gameState.it) ? 2.0 : 1;
     const moveX = playerMovement.x * MOVEMENT_SPEED * delta * speedMultiplier;
     const moveY = playerMovement.y * MOVEMENT_SPEED * delta * speedMultiplier;
     
