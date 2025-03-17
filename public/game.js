@@ -9,9 +9,10 @@ let playerMovement = { x: 0, y: 0 };
 let localPlayer = null;
 let gameLoopStarted = false;
 let lastUpdate = Date.now();
-const MOVEMENT_SPEED = 200;
+const MOVEMENT_SPEED = 300;
 let previousPositions = new Map(); // Store previous positions for interpolation
-const INTERPOLATION_FACTOR = 0.3; // Adjust this to control smoothing (0-1)
+const INTERPOLATION_FACTOR = 0.15; // Lower value for smoother interpolation
+let lastFrameTime = performance.now();
 
 function joinGame() {
   const username = document.getElementById('username').value.trim();
@@ -149,14 +150,14 @@ function gameLoop() {
   if (gameState.gameOver) {
     if (gameOverScreen.style.display === 'none') {
       gameOverScreen.style.display = 'block';
-      updateScoreboard(); // One final scoreboard update
+      updateScoreboard();
     }
     return;
   }
 
-  const now = Date.now();
-  const delta = (now - lastUpdate) / 1000; // Convert to seconds
-  lastUpdate = now;
+  const now = performance.now();
+  const delta = Math.min((now - lastFrameTime) / 1000, 0.1); // Cap delta at 100ms
+  lastFrameTime = now;
 
   if (playerMovement.x || playerMovement.y) {
     const speedMultiplier = (localPlayer.id === gameState.it) ? 1.5 : 1;
