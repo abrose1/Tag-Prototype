@@ -89,14 +89,17 @@ io.on("connection", (socket) => {
       originalColor: color,
     };
 
-    // If this is the first player joining, reset the game state
-    if (players.size === 0) {
+    // If this is the first player joining or game was over, reset the game state
+    if (players.size === 0 || gameState.gameOver) {
       gameState = {
         it: socket.id,
         scores: {},
         gameOver: false,
         loser: null
       };
+      // Clear collision and tag history on fresh start
+      collisionStates.clear();
+      lastTaggedBy.clear();
     }
 
     players.set(socket.id, player);
