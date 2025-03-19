@@ -229,7 +229,7 @@ socket.on('players', (serverPlayers) => {
   players = serverPlayers;
   localPlayer = players.find(p => p.id === socket.id);
   
-  if (gameState.gameOver) {
+  if (gameState.gameOver && gameState.loser) {
     document.getElementById('login').style.display = 'none';
     gameOverScreen.innerHTML = `
       <h2>Game Over!</h2>
@@ -238,6 +238,7 @@ socket.on('players', (serverPlayers) => {
     `;
     document.getElementById('playAgainButton').onclick = resetGame;
     gameOverScreen.style.display = 'block';
+    gameLoopStarted = false;
   }
   console.log('Local player:', localPlayer);
 
