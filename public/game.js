@@ -240,8 +240,6 @@ socket.on('players', (serverPlayers) => {
   localPlayer = players.find(p => p.id === socket.id);
   
   if (gameState.gameOver) {
-    gameLoopStarted = false;
-    
     if (gameState.loser) {
       document.getElementById('login').style.display = 'none';
       gameOverScreen.innerHTML = `
@@ -255,13 +253,10 @@ socket.on('players', (serverPlayers) => {
   }
   console.log('Local player:', localPlayer);
 
-  // Start the game loop when we first receive players
-  if (!gameLoopStarted) {
+  // Start the game loop if this is a new player joining
+  if (localPlayer && !gameLoopStarted) {
     gameLoopStarted = true;
-    function startGame() {
-      gameLoop();
-    }
-    startGame();
+    requestAnimationFrame(gameLoop);
   }
 });
 
