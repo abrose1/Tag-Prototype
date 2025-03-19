@@ -1,0 +1,145 @@
+Server running on port 3000
+[Join] New player attempting to join: first player
+[Join] Current game state: { gameOver: undefined, playersCount: 0 }
+[Join] New player attempting to join: second player
+[Join] Current game state: { gameOver: false, playersCount: 1 }
+[Join] New player attempting to join: third player
+[Join] Current game state: { gameOver: true, playersCount: 2 }
+[Join] New player attempting to join: fourth player
+[Join] Current game state: { gameOver: true, playersCount: 3 }
+Server: Reset game received
+Server: Starting game reset
+Server: Resetting game state flags
+Server: Current players before reset: [
+  {
+    id: '_BGRzfx8sh0W-Y3OAAAH',
+    username: 'first player',
+    x: 195.2933212313092,
+    y: 389.7401692118813,
+    color: '#B10DC9',
+    originalColor: '#B10DC9'
+  },
+  {
+    id: '066X_rJdYBarml3GAAAJ',
+    username: 'second player',
+    x: 240.71036779109744,
+    y: 290.4684785075536,
+    color: '#7FDBFF',
+    originalColor: '#7FDBFF'
+  },
+  {
+    id: 'uOv7I8EhS60MZPo9AAAL',
+    username: 'third player',
+    x: 226.6698051553238,
+    y: 438.0317522498205,
+    color: '#FFDC00',
+    originalColor: '#FFDC00'
+  },
+  {
+    id: 'LHQ-MMF0GHz8wXG5AAAN',
+    username: 'fourth player',
+    x: 208.37187206845758,
+    y: 503.6586061532065,
+    color: '#7FDBFF',
+    originalColor: '#7FDBFF'
+  }
+]
+Server: Regenerating player positions and resetting scores
+Server: New position for first player: { x: 214.317638608717, y: 274.88066071233783 }
+Server: New position for second player: { x: 704.4549546080029, y: 468.74120332874304 }
+Server: New position for third player: { x: 300.87416028068765, y: 403.27547698352254 }
+Server: New position for fourth player: { x: 330.749122415654, y: 238.03106775007717 }
+Server: Clearing collision and tag history
+Server: Selected new 'it' player: second player
+Server: Final game state: {
+  it: '066X_rJdYBarml3GAAAJ',
+  scores: {
+    '_BGRzfx8sh0W-Y3OAAAH': 0,
+    '066X_rJdYBarml3GAAAJ': 0,
+    uOv7I8EhS60MZPo9AAAL: 0,
+    'LHQ-MMF0GHz8wXG5AAAN': 0
+  },
+  loser: null
+}
+Server: Final players state: [
+  {
+    id: '_BGRzfx8sh0W-Y3OAAAH',
+    username: 'first player',
+    x: 214.317638608717,
+    y: 274.88066071233783,
+    color: '#B10DC9',
+    originalColor: '#B10DC9'
+  },
+  {
+    id: '066X_rJdYBarml3GAAAJ',
+    username: 'second player',
+    x: 704.4549546080029,
+    y: 468.74120332874304,
+    color: '#7FDBFF',
+    originalColor: '#7FDBFF'
+  },
+  {
+    id: 'uOv7I8EhS60MZPo9AAAL',
+    username: 'third player',
+    x: 300.87416028068765,
+    y: 403.27547698352254,
+    color: '#FFDC00',
+    originalColor: '#FFDC00'
+  },
+  {
+    id: 'LHQ-MMF0GHz8wXG5AAAN',
+    username: 'fourth player',
+    x: 330.749122415654,
+    y: 238.03106775007717,
+    color: '#7FDBFF',
+    originalColor: '#7FDBFF'
+  }
+]
+Server: Emitting updated game state and players to clients
+Server: Reset game complete {
+  gameState: {
+    it: '066X_rJdYBarml3GAAAJ',
+    scores: {
+      '_BGRzfx8sh0W-Y3OAAAH': 0,
+      '066X_rJdYBarml3GAAAJ': 0,
+      uOv7I8EhS60MZPo9AAAL: 0,
+      'LHQ-MMF0GHz8wXG5AAAN': 0
+    },
+    loser: null
+  },
+  players: [
+    {
+      id: '_BGRzfx8sh0W-Y3OAAAH',
+      username: 'first player',
+      x: 214.317638608717,
+      y: 274.88066071233783,
+      color: '#B10DC9',
+      originalColor: '#B10DC9'
+    },
+    {
+      id: '066X_rJdYBarml3GAAAJ',
+      username: 'second player',
+      x: 704.4549546080029,
+      y: 468.74120332874304,
+      color: '#7FDBFF',
+      originalColor: '#7FDBFF'
+    },
+    {
+      id: 'uOv7I8EhS60MZPo9AAAL',
+      username: 'third player',
+      x: 300.87416028068765,
+      y: 403.27547698352254,
+      color: '#FFDC00',
+      originalColor: '#FFDC00'
+    },
+    {
+      id: 'LHQ-MMF0GHz8wXG5AAAN',
+      username: 'fourth player',
+      x: 330.749122415654,
+      y: 238.03106775007717,
+      color: '#7FDBFF',
+      originalColor: '#7FDBFF'
+    }
+  ]
+}
+^[[C^[[A
