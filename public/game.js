@@ -15,21 +15,19 @@ const INTERPOLATION_FACTOR = 0.15; // Lower value for smoother interpolation
 let lastFrameTime = performance.now();
 
 function joinGame() {
-  if (gameState.gameOver) {
-    document.getElementById('login').style.display = 'none';
-    gameOverScreen.innerHTML = `
-      <h2>Game Over!</h2>
-      <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
-      <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
-    `;
-    document.getElementById('playAgainButton').onclick = resetGame;
-    gameOverScreen.style.display = 'block';
-    return;
-  }
-  
   const username = document.getElementById('username').value.trim();
   if (username) {
     document.getElementById('login').style.display = 'none';
+    if (gameState.gameOver) {
+      gameOverScreen.innerHTML = `
+        <h2>Game Over!</h2>
+        <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
+        <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
+      `;
+      document.getElementById('playAgainButton').onclick = resetGame;
+      gameOverScreen.style.display = 'block';
+      return;
+    }
     socket.emit('join', username);
     console.log('Joining game as:', username);
   }
@@ -231,9 +229,10 @@ socket.on('players', (serverPlayers) => {
   console.log('Received players update:', serverPlayers);
   players = serverPlayers;
   
-  // If game is over, don't try to find local player or start game loop
-  if (gameState.gameOver) {
-    document.getElementById('login').style.display = 'none';
+  localPlayer = players.find(p => p.id === socket.id);
+  
+  // Only show game over if we're an active player
+  if (gameState.gameOver && localPlayer) {
     gameOverScreen.innerHTML = `
       <h2>Game Over!</h2>
       <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
@@ -243,8 +242,6 @@ socket.on('players', (serverPlayers) => {
     gameOverScreen.style.display = 'block';
     return;
   }
-
-  localPlayer = players.find(p => p.id === socket.id);
   console.log('Local player:', localPlayer);
 
   // Start the game loop when we first receive players
