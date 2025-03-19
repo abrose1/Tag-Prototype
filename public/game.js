@@ -200,6 +200,17 @@ socket.on('players', (serverPlayers) => {
   localPlayer = players.find(p => p.id === socket.id);
   console.log('Local player:', localPlayer);
 
+  // Show game over screen immediately if joining during game over
+  if (gameState.gameOver) {
+    gameOverScreen.innerHTML = `
+      <h2>Game Over!</h2>
+      <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
+      <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
+    `;
+    document.getElementById('playAgainButton').onclick = resetGame;
+    gameOverScreen.style.display = 'block';
+  }
+
   // Start the game loop when we first receive players
   if (!gameLoopStarted) {
     gameLoopStarted = true;
