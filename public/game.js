@@ -141,11 +141,9 @@ socket.on('resetGameResponse', (data) => {
   players = data.players;
   gameOverScreen.style.display = 'none';  // Ensure game over screen is hidden
   
-  // Make sure new players can join and start playing
-  if (!gameLoopStarted && localPlayer) {
+  // Always restart game loop for all players
+  if (localPlayer) {
     gameLoopStarted = true;
-    requestAnimationFrame(gameLoop);
-  } else if (localPlayer) {
     requestAnimationFrame(gameLoop);
   }
   
