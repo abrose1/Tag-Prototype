@@ -79,8 +79,12 @@ io.on("connection", (socket) => {
   }
 
   socket.on("join", (username) => {
+    console.log('[Join] New player attempting to join:', username);
+    console.log('[Join] Current game state:', { gameOver: gameState.gameOver, playersCount: players.size });
+    
     // If game is over, just send current state without adding new player
     if (gameState.gameOver) {
+      console.log('[Join] Game is over, sending current state to new player');
       socket.emit('players', Array.from(players.values()));
       socket.emit('gameState', gameState);
       return;

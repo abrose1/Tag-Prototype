@@ -224,13 +224,16 @@ function joinGameHandler() {
 }
 
 socket.on('players', (serverPlayers) => {
-  console.log('Received players update:', serverPlayers);
-  players = serverPlayers;
+  console.log('[GameState] Player update received');
+  console.log('[GameState] Game over:', gameState.gameOver);
+  console.log('[GameState] Local player found:', !!serverPlayers.find(p => p.id === socket.id));
   
+  players = serverPlayers;
   localPlayer = players.find(p => p.id === socket.id);
   
   // Only show game over if we're an active player
   if (gameState.gameOver && localPlayer) {
+    console.log('[GameOver] Showing game over screen for active player');
     gameOverScreen.innerHTML = `
       <h2>Game Over!</h2>
       <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
