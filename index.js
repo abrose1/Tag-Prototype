@@ -92,8 +92,13 @@ io.on("connection", (socket) => {
       originalColor: color,
     };
 
-    // Set up initial game state only if there are no players and game isn't over
-    if (players.size === 0 && !gameState.gameOver) {
+    // If game is over, immediately notify the new player
+    if (gameState.gameOver) {
+      socket.emit("gameOver", { loser: gameState.loser });
+    }
+
+    // Set up initial game state only if there are no players
+    if (players.size === 0) {
       gameState = {
         it: socket.id,
         scores: {},

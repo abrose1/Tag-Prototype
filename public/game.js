@@ -229,6 +229,9 @@ socket.on('players', (serverPlayers) => {
   players = serverPlayers;
   localPlayer = players.find(p => p.id === socket.id);
   
+  if (gameState.gameOver) {
+    gameLoopStarted = false;
+  
   if (gameState.gameOver && gameState.loser) {
     document.getElementById('login').style.display = 'none';
     gameOverScreen.innerHTML = `
