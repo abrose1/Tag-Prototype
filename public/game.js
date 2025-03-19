@@ -18,16 +18,6 @@ function joinGame() {
   const username = document.getElementById('username').value.trim();
   if (username) {
     document.getElementById('login').style.display = 'none';
-    if (gameState.gameOver) {
-      gameOverScreen.innerHTML = `
-        <h2>Game Over!</h2>
-        <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
-        <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
-      `;
-      document.getElementById('playAgainButton').onclick = resetGame;
-      gameOverScreen.style.display = 'block';
-      return;
-    }
     socket.emit('join', username);
     console.log('Joining game as:', username);
   }
@@ -150,7 +140,15 @@ socket.on('resetGameResponse', (data) => {
   gameState = data.gameState;
   players = data.players;
   gameOverScreen.style.display = 'none';  // Ensure game over screen is hidden
-  requestAnimationFrame(gameLoop); // Restart the game loop
+  
+  // Make sure new players can join and start playing
+  if (!gameLoopStarted && localPlayer) {
+    gameLoopStarted = true;
+    requestAnimationFrame(gameLoop);
+  } else if (localPlayer) {
+    requestAnimationFrame(gameLoop);
+  }
+  
   console.log('Client: Game state after reset:', { gameState, players });
 });
 
