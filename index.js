@@ -82,13 +82,23 @@ io.on("connection", (socket) => {
     console.log('[Join] New player attempting to join:', username);
     console.log('[Join] Current game state:', { gameOver: gameState.gameOver, playersCount: players.size });
     
-    // If game is over, just send current state without adding new player
-    if (gameState.gameOver) {
-      console.log('[Join] Game is over, sending current state to new player');
-      socket.emit('players', Array.from(players.values()));
-      socket.emit('gameState', gameState);
-      return;
-    }
+    // Even if game is over, we should still add the player
+    const color = getAvailableColor();
+    const player = {
+      id: socket.id,
+      username,
+      x: getRandomPosition().x,
+      y: getRandomPosition().y,
+      color: color,
+      originalColor: color,
+    };
+
+    players.set(socket.id, player);
+    gameState.scores[socket.id] = 0;
+
+    // Send updated state to all clients
+    io.emit('players', Array.from(players.values()));
+    io.emit('gameState', gameState);
 
     const color = getAvailableColor();
     const player = {

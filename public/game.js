@@ -231,7 +231,7 @@ socket.on('players', (serverPlayers) => {
   players = serverPlayers;
   localPlayer = players.find(p => p.id === socket.id);
   
-  // Only show game over if we're an active player
+  // Show game over screen but don't return - let the game loop start
   if (gameState.gameOver && localPlayer) {
     console.log('[GameOver] Showing game over screen for active player');
     gameOverScreen.innerHTML = `
@@ -241,7 +241,6 @@ socket.on('players', (serverPlayers) => {
     `;
     document.getElementById('playAgainButton').onclick = resetGame;
     gameOverScreen.style.display = 'block';
-    return;
   }
   console.log('Local player:', localPlayer);
 
