@@ -231,9 +231,8 @@ socket.on('players', (serverPlayers) => {
   players = serverPlayers;
   localPlayer = players.find(p => p.id === socket.id);
   
-  // Show game over screen but don't return - let the game loop start
-  if (gameState.gameOver && localPlayer) {
-    console.log('[GameOver] Showing game over screen for active player');
+  if (gameState.gameOver) {
+    document.getElementById('login').style.display = 'none';
     gameOverScreen.innerHTML = `
       <h2>Game Over!</h2>
       <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>

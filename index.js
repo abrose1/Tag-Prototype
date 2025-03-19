@@ -82,7 +82,6 @@ io.on("connection", (socket) => {
     console.log('[Join] New player attempting to join:', username);
     console.log('[Join] Current game state:', { gameOver: gameState.gameOver, playersCount: players.size });
     
-    // Even if game is over, we should still add the player
     const color = getAvailableColor();
     const player = {
       id: socket.id,
@@ -93,8 +92,8 @@ io.on("connection", (socket) => {
       originalColor: color,
     };
 
-    // Set up initial game state for first player
-    if (players.size === 0) {
+    // Set up initial game state only if there are no players and game isn't over
+    if (players.size === 0 && !gameState.gameOver) {
       gameState = {
         it: socket.id,
         scores: {},
