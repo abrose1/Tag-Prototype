@@ -230,6 +230,20 @@ function joinGameHandler() {
 socket.on('players', (serverPlayers) => {
   console.log('Received players update:', serverPlayers);
   players = serverPlayers;
+  
+  // If game is over, don't try to find local player or start game loop
+  if (gameState.gameOver) {
+    document.getElementById('login').style.display = 'none';
+    gameOverScreen.innerHTML = `
+      <h2>Game Over!</h2>
+      <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
+      <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
+    `;
+    document.getElementById('playAgainButton').onclick = resetGame;
+    gameOverScreen.style.display = 'block';
+    return;
+  }
+
   localPlayer = players.find(p => p.id === socket.id);
   console.log('Local player:', localPlayer);
 

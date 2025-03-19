@@ -79,6 +79,13 @@ io.on("connection", (socket) => {
   }
 
   socket.on("join", (username) => {
+    // If game is over, just send current state without adding new player
+    if (gameState.gameOver) {
+      socket.emit('players', Array.from(players.values()));
+      socket.emit('gameState', gameState);
+      return;
+    }
+
     const color = getAvailableColor();
     const player = {
       id: socket.id,
@@ -89,18 +96,8 @@ io.on("connection", (socket) => {
       originalColor: color,
     };
 
-    // Always set up initial game state for first player
+    // Set up initial game state for first player
     if (players.size === 0) {
-      gameState = {
-        it: socket.id,
-        scores: {},
-        gameOver: false,
-        loser: null
-      };
-      collisionStates.clear();
-      lastTaggedBy.clear();
-    } else if (gameState.gameOver) {
-      // Reset game if joining after game over
       gameState = {
         it: socket.id,
         scores: {},
