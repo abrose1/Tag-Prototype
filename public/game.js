@@ -101,8 +101,11 @@ gameOverScreen.style.cssText = `
 document.body.appendChild(gameOverScreen);
 
 socket.on('gameOver', (data) => {
-  // Only show game over screen if player has joined (localPlayer exists)
-  if (localPlayer) {
+  gameState.gameOver = true;
+  gameState.loser = data.loser;
+  
+  // Only show game over screen if player has already joined
+  if (localPlayer && document.getElementById('login').style.display === 'none') {
     const playAgainButton = document.createElement('button');
     playAgainButton.id = 'playAgainButton';
     playAgainButton.style.cssText = 'padding: 10px 20px; margin-top: 10px; cursor: pointer;';
@@ -204,23 +207,27 @@ document.addEventListener('keyup', (e) => {
 });
 
 function joinGameHandler() {
-  if (gameState.gameOver) {
-    document.getElementById('login').style.display = 'none';
-    gameOverScreen.innerHTML = `
-      <h2>Game Over!</h2>
-      <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
-      <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
-    `;
-    document.getElementById('playAgainButton').onclick = resetGame;
-    gameOverScreen.style.display = 'block';
-    return;
-  }
-  
   const username = document.getElementById('username').value.trim();
   if (username) {
     document.getElementById('login').style.display = 'none';
     socket.emit('join', username);
     console.log('Joining game as:', username);
+    
+    // If game is already over when joining, show game over screen
+    if (gameState.gameOver && gameState.loser) {
+      const playAgainButton = document.createElement('button');
+      playAgainButton.id = 'playAgainButton';
+      playAgainButton.style.cssText = 'padding: 10px 20px; margin-top: 10px; cursor: pointer;';
+      playAgainButton.textContent = 'Play Again';
+      playAgainButton.onclick = resetGame;
+      
+      gameOverScreen.innerHTML = `
+        <h2>Game Over!</h2>
+        <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
+      `;
+      gameOverScreen.appendChild(playAgainButton);
+      gameOverScreen.style.display = 'block';
+    }
   }
 }
 
