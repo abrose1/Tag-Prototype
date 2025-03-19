@@ -93,23 +93,6 @@ io.on("connection", (socket) => {
       originalColor: color,
     };
 
-    players.set(socket.id, player);
-    gameState.scores[socket.id] = 0;
-
-    // Send updated state to all clients
-    io.emit('players', Array.from(players.values()));
-    io.emit('gameState', gameState);
-
-    const color = getAvailableColor();
-    const player = {
-      id: socket.id,
-      username,
-      x: getRandomPosition().x,
-      y: getRandomPosition().y,
-      color: color,
-      originalColor: color,
-    };
-
     // Set up initial game state for first player
     if (players.size === 0) {
       gameState = {
