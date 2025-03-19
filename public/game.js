@@ -231,17 +231,17 @@ socket.on('players', (serverPlayers) => {
   
   if (gameState.gameOver) {
     gameLoopStarted = false;
-  
-  if (gameState.gameOver && gameState.loser) {
-    document.getElementById('login').style.display = 'none';
-    gameOverScreen.innerHTML = `
-      <h2>Game Over!</h2>
-      <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
-      <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
-    `;
-    document.getElementById('playAgainButton').onclick = resetGame;
-    gameOverScreen.style.display = 'block';
-    gameLoopStarted = false;
+    
+    if (gameState.loser) {
+      document.getElementById('login').style.display = 'none';
+      gameOverScreen.innerHTML = `
+        <h2>Game Over!</h2>
+        <p>${gameState.loser} loses! They were "it" for 15 seconds!</p>
+        <button id="playAgainButton" style="padding: 10px 20px; margin-top: 10px; cursor: pointer;">Play Again</button>
+      `;
+      document.getElementById('playAgainButton').onclick = resetGame;
+      gameOverScreen.style.display = 'block';
+    }
   }
   console.log('Local player:', localPlayer);
 
